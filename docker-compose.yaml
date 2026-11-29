@@ -14,3 +14,7 @@ services:
     volumes:
       - ./frontend:/app
       - /app/node_modules
+
+networks:
+  buy2eat-network:
+    driver: bridge
