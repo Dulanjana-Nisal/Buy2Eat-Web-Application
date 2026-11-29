@@ -1,0 +1,16 @@
+name: buy2eat
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    env_file: ./frontend/.env.development.local
+    networks:
+      - buy2eat-network
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
