@@ -50,7 +50,7 @@ jobs:
 
       - name: Initialize MongoDB Replica Set
         run: |
-          docker exec $(docker ps -qf "ancestor=mongo:8") mongosh --eval "rs.initiate({_id: 'rs0', members: [{_id: 0, host: 'localhost:27017'}]})"
+          docker exec $(docker ps -qf "ancestor=mongo:8") mongodb --eval "rs.initiate({_id: 'rs0', members: [{_id: 0, host: 'localhost:27017'}]})"
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
