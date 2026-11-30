@@ -101,6 +101,7 @@ describe("POST /api/v1/buy2eat/auth/reset-password", () => {
             const response = await sendRequest();
 
             expect(response.statusCode).toBe(200);
+            
             expect(response.body).toHaveProperty('accessToken');
             expect(response.body).not.toHaveProperty('refreshToken');
 
