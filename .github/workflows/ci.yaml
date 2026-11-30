@@ -23,19 +23,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
-    services:
-      mongodb:
-        image: mongo:8.0
-        ports:
-          - "27017:27017"
-        options: >-
-          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1})'"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-        entrypoint: mongod
-        command: --replSet rs0 --bind_ip_all
-
     env:
       NODE_ENV: testing
       MONGO_URI: mongodb://localhost:27017/buy2eat_test?replicaSet=rs0&directConnection=true
@@ -50,7 +37,18 @@ jobs:
 
       - name: Initialize MongoDB Replica Set
         run: |
-          docker exec $(docker ps -qf "ancestor=mongo:8") mongodb --eval "rs.initiate({_id: 'rs0', members: [{_id: 0, host: 'localhost:27017'}]})"
+          docker run -d --name mongo -p 27017:27017 mongo:7 --replSet rs0 --bind_ip_all
+          for i in $(seq 1 30); do
+            docker exec mongo mongosh --quiet --eval "db.runCommand({ping:1})" && break
+            sleep 2
+          done
+          docker exec mongo mongosh --quiet --eval \
+            "rs.initiate({_id:'rs0', members:[{_id:0, host:'localhost:27017'}]})"
+          # wait until this node becomes PRIMARY (transactions need a primary)
+          for i in $(seq 1 30); do
+            docker exec mongo mongosh --quiet --eval "db.hello().isWritablePrimary" | grep -q true && break
+            sleep 2
+          done
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
