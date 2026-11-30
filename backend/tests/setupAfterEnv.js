@@ -17,6 +17,8 @@ beforeAll(async () => {
     const mongoUri = replSet.getUri();
     
     await mongoose.connect(mongoUri);
+
+    // create indexes (TTL and for uniques) before calling models in background - Mainly for CI pipeline
     await Promise.all(Object.values(mongoose.models).map(m => m.init()));
 
     // Disable TTL background deletions for all test files
