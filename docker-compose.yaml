@@ -13,6 +13,7 @@ services:
       - buy2eat-network
     volumes:
       - ./frontend:/app
+      # Recreate this anonymous volume after dependency changes: docker compose up --build -V
       - /app/node_modules
 
 networks:
