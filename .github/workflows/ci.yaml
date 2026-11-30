@@ -36,6 +36,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Initialize MongoDB Replica Set
+        working-directory: .
         run: |
           docker run -d --name mongo -p 27017:27017 mongo:7 --replSet rs0 --bind_ip_all
           for i in $(seq 1 30); do
