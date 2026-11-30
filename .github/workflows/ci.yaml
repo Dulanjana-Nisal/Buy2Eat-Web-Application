@@ -27,12 +27,12 @@ jobs:
       mongodb:
         image: mongo:8.0
         ports:
-          - 27017:27017
+          - "27017:27017"
         options: >-
-          --health-cmd "mongosh --eval 'db.adminCommand(\"ping\")'"
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1})'"
           --health-interval 10s
           --health-timeout 5s
-          --health-retries 
+          --health-retries 5
     env:
       NODE_ENV: testing
       MONGO_URI: mongodb://localhost:27017/buy2eat_test
