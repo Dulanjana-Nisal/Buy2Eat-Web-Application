@@ -74,7 +74,7 @@ describe("POST /api/v1/buy2eat/auth/verify-otp", () => {
             const response = await triggerResponse({ otp: "123456", verification_id: "verification_id_value" });
             const { cookies, cookieTokenData, securityData } = cookieChecking(response);
 
-            expect(response.statusCode).toEqual(201);
+            expect(response).toEqual(201);
             expect(response.body.user).toBeDefined();
             expect(response.body.userProfile).toBeDefined();
             expect(cookies).toBeDefined();
