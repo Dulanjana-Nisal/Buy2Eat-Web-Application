@@ -212,7 +212,7 @@ const verifyOtp = asyncHandler(async (req, res) => {
         throw new AppError(
             ErrorCode.INTERNAL_SERVER_ERROR,
             {
-                message: "Something went wrong!. please try again later.",
+                message: error,
             }
         );
     }
