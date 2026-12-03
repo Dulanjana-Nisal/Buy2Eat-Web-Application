@@ -104,6 +104,24 @@ services:
         condition: service_completed_successfully
       mongo-express:
         condition: service_started
+  
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    env_file: ./frontend/.env.development.local
+    networks:
+      - buy2eat-network
+    volumes:
+      - ./frontend:/app
+      # Recreate this anonymous volume after dependency changes: docker compose up --build -V
+      - /app/node_modules
+    depends_on:
+      api:
+        condition: service_completed_successfully
 
 networks :
   buy2eat-network: 
@@ -112,3 +130,4 @@ networks :
 volumes:
   mongo_data:
   mongo_keyfile:
+
