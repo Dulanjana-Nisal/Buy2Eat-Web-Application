@@ -82,6 +82,7 @@ services:
         condition: service_completed_successfully
 
   api:
+    container_name: Buy2Eat-Backend
     build:  
       context: ./backend
       dockerfile: Dockerfile.dev
