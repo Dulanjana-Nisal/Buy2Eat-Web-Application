@@ -1,0 +1,99 @@
+const cors = require('cors');
+const express = require('express');
+const morgan = require('morgan');
+const helmet = require("helmet");
+const connectDatabase = require('./databases/db');
+const { PORT, CLIENT_URL, NODE_ENV } = require('./config/env');
+const cookieParser = require("cookie-parser");
+
+// check application environment
+const isProduction = (NODE_ENV === 'development') ? false : true;
+
+// import middlewares
+const errorHandlerMiddleware = require('./errors/errorHandlerMiddleware');
+const requestIDMiddleware = require('./middleware/requestIDMiddleware');
+const { globalLimiter } = require('./middleware/rateLimitMiddleware');
+
+// import routers
+const authRouter = require('./routes/authRouter');
+
+// create app
+const app = express();
+
+// proxy settings
+app.set({ 'trust proxy': false });
+
+// hide technology information
+app.disable("x-powered-by");
+
+// security middlewares
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'"],
+        styleSrc: ["'self'", "'unsafe-inline'"],
+        imgSrc: ["'self'", "data:", "https:"],
+        connectSrc: ["'self'", process.env.API_URL || ""].filter(Boolean),
+        fontSrc: ["'self'", "https:", "data:"],
+        objectSrc: ["'none'"],
+        upgradeInsecureRequests: [],
+      },
+    },
+    crossOriginEmbedderPolicy: false,
+    crossOriginResourcePolicy: { policy: 'same-origin' },
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+    strictTransportSecurity: isProduction ? {
+      maxAge: 31536000,
+      includeSubDomains: false,
+      preload: false,
+    } : false,
+    frameguard: { action: 'deny' },
+    noSniff: true,
+  })
+);
+
+// Main Middlewares
+app.use(cors({
+  origin: CLIENT_URL || "http://localhost:5173/",
+  credentials: true
+})); 
+
+app.use(express.json({ limit: "10kb" })); 
+app.use(morgan('dev')); 
+app.use(cookieParser());
+
+app.get('/', (_request, response) => {
+  response.json({ message: 'Buy2Eat API is running' });
+});
+
+app.use(requestIDMiddleware);
+
+// rate limits
+if(NODE_ENV !== 'testing'){ 
+  app.use('/api', globalLimiter);
+}
+
+// API routers setup
+app.use('/api/v1/buy2eat/auth', authRouter);
+
+// Global Error Handling Middleware
+app.use(errorHandlerMiddleware);
+
+async function startServer() {
+  try {
+    await connectDatabase();
+    app.listen(PORT, () => {
+      console.log(`Server listening on http://localhost:${PORT}`);
+    });
+  } catch (error) {
+    console.error('Unable to start server:', error.message);
+    process.exit(1);
+  }
+}
+
+// start the server if this file is run directly not run in test mode
+if(require.main === module) startServer(); 
+
+module.exports = app; // Export the app for testing purposes

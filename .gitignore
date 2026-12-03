@@ -1,5 +1,5 @@
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-
 .kilo/
+.vscode/
+!.env.*.example
+.env.*.local
+.env
