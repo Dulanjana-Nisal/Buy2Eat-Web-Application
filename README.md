@@ -15,13 +15,13 @@ A production-style authentication service built with Node.js, Express 5, MongoDB
 
 #### Authentication screenshots workspace
 
-Add the authentication screenshots to `docs/screenshots/authentication/` and then replace the placeholders below.
-
-| Login | OTP verification | Password recovery |
-| --- | --- | --- |
-| `login.jpg` | `otp-verification.png` | `password-recovery.png` |
-| Registration | Role Selection |
-| `registration.jpg` | `role-selection.jpg` |
+| Login | OTP verification |
+| --- | --- |
+| <img src="docs/screenshots/authentication/login.jpg" alt="Login screen" width="600"> | <img src="docs/screenshots/authentication/otp-verification.png" alt="OTP verification screen" width="600"> |
+| **Password recovery** | **Registration** |
+| <img src="docs/screenshots/authentication/password-recovery.png" alt="Password recovery screen" width="600"> | <img src="docs/screenshots/authentication/registration.jpg" alt="Customer and seller registration screen" width="600"> |
+| **Role selection** | |
+| <img src="docs/screenshots/authentication/role-selection.jpg" alt="Role selection screen" width="600"> | |
 
 ## Tech stack
 
