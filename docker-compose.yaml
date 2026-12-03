@@ -82,6 +82,7 @@ services:
         condition: service_completed_successfully
 
   api:
+    container_name: Buy2Eat-Backend
     build:  
       context: ./backend
       dockerfile: Dockerfile.dev
@@ -105,7 +106,8 @@ services:
       mongo-express:
         condition: service_started
   
-  frontend:
+  client:
+    container_name: Buy2Eat-Frontend
     build:
       context: ./frontend
       dockerfile: Dockerfile.dev
@@ -121,7 +123,7 @@ services:
       - /app/node_modules
     depends_on:
       api:
-        condition: service_completed_successfully
+        condition: service_started
 
 networks :
   buy2eat-network: 
