@@ -1,13 +1,15 @@
-name: Buy2Eat Application CI
+name: Buy2Eat Backend CI
 
 on:
   push:
     branches:
       - main
+      - staging
       - dev/qa
   pull_request:
     branches:
       - main
+      - staging
       - dev/qa
 
 concurrency:

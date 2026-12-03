@@ -1,6 +1,6 @@
 <div align="center">
 
-# Buy2Eat Backend ( In development stage )
+# Buy2Eat Application ( In development stage )
 
 </div>
 
@@ -13,6 +13,16 @@ and full auth system is already developed.
 
 A production-style authentication service built with Node.js, Express 5, MongoDB and JWT. It supports email and password sign-up with OTP verification, Google sign-in, session management and password recovery. It is designed around the main ways auth systems fail: token theft, brute force, race conditions and partial writes.
 
+#### Authentication screenshots workspace
+
+Add the authentication screenshots to `docs/screenshots/authentication/` and then replace the placeholders below.
+
+| Login | OTP verification | Password recovery |
+| --- | --- | --- |
+| `login.jpg` | `otp-verification.png` | `password-recovery.png` |
+| Registration | Role Selection |
+| `registration.jpg` | `role-selection.jpg` |
+
 ## Tech stack
 
 | Area | Technology |
@@ -23,7 +33,9 @@ A production-style authentication service built with Node.js, Express 5, MongoDB
 | Auth | JWT (access + refresh), bcryptjs, Google OAuth (`google-auth-library`) |
 | Security | Helmet, CORS, `express-rate-limit`, httpOnly cookies |
 | Email | Nodemailer (Gmail SMTP) |
-| Logging | Morgan ( currently not using ) |
+| Testing | Jest, Supertest |
+| CI Pipeline | Github Actions |
+| Validations | Zod |
 
 ## Getting started
 
@@ -170,6 +182,8 @@ Error codes and their HTTP statuses live in `src/errors/getErrorCodes.js`. Throw
 
 ```
 backend/
+├──.github/
+|     └── workflows          # CI Pipelines for frontend and backend with automated testing
 ├── src/
 │   ├── server.js            # app setup, middleware, routers, startup
 │   ├── config/              # env loading + Zod validation
