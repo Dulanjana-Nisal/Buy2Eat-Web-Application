@@ -1,13 +1,15 @@
-name: Buy2Eat Application CI
+name: Buy2Eat Frontend CI
 
 on:
   push:
     branches:
       - main
+      - staging
       - ui/ux
   pull_request:
     branches:
       - main
+      - staging
       - ui/ux
 
 permissions:
